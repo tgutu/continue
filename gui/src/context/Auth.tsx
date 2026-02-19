@@ -23,6 +23,12 @@ const NOOP_ORG: SerializedOrgWithProfiles = {
   slug: "personal",
   iconUrl: "",
   profiles: [],
+  policy: {
+    allowAnonymousTelemetry: false,
+    allowOtherOrgs: false,
+    allowCodebaseIndexing: false,
+    allowMcpServers: false,
+  },
   selectedProfileId: null,
 };
 

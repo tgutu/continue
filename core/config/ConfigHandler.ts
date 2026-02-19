@@ -7,7 +7,10 @@ import {
 
 import type { ConfigResult } from "@continuedev/config-yaml";
 import { ModelRole } from "@continuedev/config-yaml";
-import { SerializedOrgWithProfiles } from "../config/ProfileLifecycleManager.js";
+import {
+  OrgWithProfiles,
+  SerializedOrgWithProfiles,
+} from "../config/ProfileLifecycleManager.js";
 
 import { AIRGAPPED_CONFIG } from "./airgappedConfig";
 
@@ -119,14 +122,20 @@ export class ConfigHandler {
     profileDescription: AIRGAPPED_PROFILE_DESCRIPTION,
   };
 
-  public currentOrg: {
-    id: string;
-    profiles: { profileDescription: ProfileDescription }[];
-  } = {
+  public currentOrg: OrgWithProfiles = {
     id: "personal",
+    iconUrl: "",
+    name: "airgapped",
+    slug: "",
     profiles: [],
+    currentProfile: null,
+    policy: {
+      allowAnonymousTelemetry: false,
+      allowOtherOrgs: false,
+      allowCodebaseIndexing: false,
+      allowMcpServers: false,
+    },
   };
-
   /**
    * Stubbed control plane — MUST exist.
    */
@@ -200,10 +209,10 @@ export class ConfigHandler {
 
       contextProviders: (cfg.contextProviders ?? []).map((p) => p.description),
 
-      tools: [],
-      // tools: cfg.tools ?? [],
+      tools: cfg.tools ?? [],
 
       rules: cfg.rules ?? [],
+
       mcpServerStatuses: cfg.mcpServerStatuses ?? [],
 
       modelsByRole: serializeModelsByRole(cfg.modelsByRole ?? EMPTY_MODELS),
